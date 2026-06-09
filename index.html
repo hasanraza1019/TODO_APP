@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supabase Todo App</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Inter,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#030712;
+  overflow:hidden;
+  padding:20px;
+}
+
+.bg1{
+  position:fixed;
+  width:500px;
+  height:500px;
+  background:#7c3aed;
+  border-radius:50%;
+  filter:blur(180px);
+  top:-150px;
+  left:-150px;
+  opacity:.7;
+}
+
+.bg2{
+  position:fixed;
+  width:500px;
+  height:500px;
+  background:#06b6d4;
+  border-radius:50%;
+  filter:blur(180px);
+  bottom:-150px;
+  right:-150px;
+  opacity:.6;
+}
+
+.container{
+  width:100%;
+  max-width:750px;
+  position:relative;
+  z-index:2;
+
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(30px);
+
+  border:1px solid rgba(255,255,255,.1);
+
+  border-radius:30px;
+
+  padding:35px;
+
+  box-shadow:
+  0 20px 80px rgba(0,0,0,.5),
+  inset 0 1px 1px rgba(255,255,255,.1);
+}
+
+h1{
+  text-align:center;
+  color:white;
+  font-size:2.5rem;
+  margin-bottom:30px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.auth-section{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.auth-section input,
+.todo-input input{
+  width:100%;
+  padding:16px 18px;
+
+  border:none;
+  outline:none;
+
+  border-radius:18px;
+
+  background:rgba(255,255,255,.06);
+
+  color:white;
+
+  font-size:15px;
+
+  transition:.4s;
+}
+
+.auth-section input:focus,
+.todo-input input:focus{
+  background:rgba(255,255,255,.12);
+
+  box-shadow:
+  0 0 0 2px #8b5cf6,
+  0 0 25px rgba(139,92,246,.4);
+}
+
+.auth-section input::placeholder,
+.todo-input input::placeholder{
+  color:#9ca3af;
+}
+
+.auth-buttons{
+  display:flex;
+  gap:15px;
+}
+
+.auth-buttons button,
+#logoutBtn,
+.todo-input button{
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+  border-radius:18px;
+  transition:.4s;
+}
+
+.signup-btn{
+  flex:1;
+  padding:15px;
+
+  background:linear-gradient(
+  135deg,
+  #10b981,
+  #34d399
+  );
+
+  color:white;
+}
+
+.login-btn{
+  flex:1;
+  padding:15px;
+
+  background:linear-gradient(
+  135deg,
+  #3b82f6,
+  #60a5fa
+  );
+
+  color:white;
+}
+
+.todo-input{
+  display:flex;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.todo-input button{
+  padding:16px 25px;
+
+  background:linear-gradient(
+  135deg,
+  #7c3aed,
+  #9333ea
+  );
+
+  color:white;
+}
+
+#logoutBtn{
+  width:100%;
+  padding:15px;
+
+  background:linear-gradient(
+  135deg,
+  #ef4444,
+  #f87171
+  );
+
+  color:white;
+  margin-bottom:20px;
+  display:none;
+}
+
+button:hover{
+  transform:translateY(-4px) scale(1.02);
+
+  box-shadow:
+  0 15px 35px rgba(0,0,0,.3);
+}
+
+.todo-list{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.todo-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:18px;
+
+  border-radius:20px;
+
+  background:
+  linear-gradient(
+  135deg,
+  rgba(255,255,255,.08),
+  rgba(255,255,255,.03)
+  );
+
+  border:1px solid rgba(255,255,255,.08);
+
+  color:white;
+
+  transition:.4s;
+}
+
+.todo-item:hover{
+  transform:translateY(-5px);
+
+  border-color:#8b5cf6;
+
+  box-shadow:
+  0 15px 35px rgba(139,92,246,.25);
+}
+
+.actions{
+  display:flex;
+  gap:18px;
+}
+
+.actions i{
+  cursor:pointer;
+  font-size:18px;
+  transition:.3s;
+}
+
+.fa-pen{
+  color:#facc15;
+}
+
+.fa-trash{
+  color:#ef4444;
+}
+
+.actions i:hover{
+  transform:scale(1.3) rotate(10deg);
+}
+
+.hidden{
+  display:none;
+}
+
+@media(max-width:768px){
+
+  .container{
+    padding:20px;
+  }
+
+  .auth-buttons{
+    flex-direction:column;
+  }
+
+  .todo-input{
+    flex-direction:column;
+  }
+
+  .todo-input button{
+    width:100%;
+  }
+
+  h1{
+    font-size:2rem;
+  }
+}
+  </style>
+</head>
+
+<body>
+    <h1>⚡ Premium Todo Dashboard</h1>
+  <div class="container">
+    <h1>📝 Todo App</h1>
+
+    <!-- Auth Form -->
+    <div id="authSection" class="auth-section">
+      <input type="email" id="email" placeholder="Enter email" />
+      <input type="password" id="password" placeholder="Enter password" />
+
+      <div class="auth-buttons">
+        <button class="signup-btn" onclick="signUp()">
+          Sign Up
+        </button>
+
+        <button class="login-btn" onclick="login()">
+          Login
+        </button>
+      </div>
+    </div>
+
+    <button id="logoutBtn" onclick="logout()">
+      Logout
+    </button>
+
+    <!-- Todo App -->
+    <div id="todoSection" class="hidden">
+      <div class="todo-input">
+        <input type="text" id="todoInput" placeholder="Enter todo..." />
+        <button onclick="addTodo()">Add</button>
+      </div>
+
+      <div id="todoList" class="todo-list"></div>
+    </div>
+  </div>
+<div class="bg1"></div>
+<div class="bg2"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
